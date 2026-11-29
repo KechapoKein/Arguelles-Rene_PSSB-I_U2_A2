@@ -1,12 +1,7 @@
-# main.py
-# Punto de entrada: pruebas de Token (flujo simulado + validadores) y del Scanner real.
-# Autor: Manuel Valentín Canales García
-
 from TokenTypes import TokenType
 from Token import Token
 from Scanner import Scanner, LexicalError
 
-# Fragmento de código que fue "analizado"
 CODIGO_FUENTE = 'avanzar 100\nsi verdadero entonces\n    rotulo "Hola Mundo"\nfin_si'
 
 
@@ -27,7 +22,6 @@ def verificar(descripcion, condicion):
 
 
 def secuencia_simulada():
-    # Declaración de tokens que emulan la lectura del compilador
     return [
         Token(TokenType.SENTENCIA, "avanzar", linea=1, columna=1, posicion=0),
         Token(TokenType.NUMERO, 100, linea=1, columna=9, posicion=8),
@@ -44,9 +38,7 @@ def secuencia_simulada():
     ]
 
 
-# ----------------------------------------------------------------------
-# PARTE 1: flujo de tokens simulado
-# ----------------------------------------------------------------------
+
 def prueba_flujo_simulado():
     print("=== FLUJO DE TOKENS DEL SCANNER (SIMULADO) ===")
     for token in secuencia_simulada():
@@ -57,9 +49,7 @@ def prueba_flujo_simulado():
     print("\nHITO 1: Estructuras léxicas validadas con éxito.")
 
 
-# ----------------------------------------------------------------------
-# PARTE 2: validadores de Token (operadores, delimitadores, cierres)
-# ----------------------------------------------------------------------
+
 def prueba_validadores_token():
     print("\n=== VALIDADORES DE TOKEN ===")
 
@@ -135,9 +125,7 @@ def prueba_validadores_token():
     print("\nHITO 2: Validadores de Token funcionando correctamente.")
 
 
-# ----------------------------------------------------------------------
-# PARTE 3: integración real Scanner + Token + TokenType
-# ----------------------------------------------------------------------
+
 def prueba_integracion_scanner():
     print("\n=== INTEGRACIÓN REAL: SCANNER + TOKEN ===")
 

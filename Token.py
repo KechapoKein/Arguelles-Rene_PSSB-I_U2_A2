@@ -1,17 +1,10 @@
-# Token.py
-# Clase Token: representa un elemento léxico y trae métodos auxiliares
-# de validación (cada uno hace una sola cosa y es independiente de los demás).
-# Autor: Manuel Valentín Canales García
-
 from typing import Any
 
 from TokenTypes import TokenType
 
 
 class Token:
-    # ------------------------------------------------------------------
-    # Grupos de tipos. Se definen una sola vez y los validadores los reutilizan.
-    # ------------------------------------------------------------------
+
     OPERADORES_ARITMETICOS = frozenset({
         TokenType.SUMA,
         TokenType.RESTA,
@@ -68,9 +61,7 @@ class Token:
         TokenType.FUNCION,
     }) | PALABRAS_CIERRE
 
-    # ------------------------------------------------------------------
-    # Constructor y representación
-    # ------------------------------------------------------------------
+
     def __init__(self, type: TokenType, value: Any = None,
                  linea: int = 1, columna: int = 1, posicion: int = 0):
         self.type = type
@@ -83,9 +74,7 @@ class Token:
         return (f"Token({self.type}, {self.value!r}, "
                 f"linea={self.linea}, col={self.columna})")
 
-    # ------------------------------------------------------------------
-    # Métodos genéricos de comparación
-    # ------------------------------------------------------------------
+
     def is_type(self, token_type: TokenType) -> bool:
         return self.type == token_type
 
@@ -95,9 +84,7 @@ class Token:
             return False
         return value is None or self.value == value
 
-    # ------------------------------------------------------------------
-    # Literales y palabras clave
-    # ------------------------------------------------------------------
+
     def is_numeric(self) -> bool:
         return self.is_type(TokenType.NUMERO)
 
@@ -110,9 +97,7 @@ class Token:
     def is_keyword(self) -> bool:
         return self.type in self.PALABRAS_CLAVE
 
-    # ------------------------------------------------------------------
-    # OPERADORES (nuevos)
-    # ------------------------------------------------------------------
+
     def is_arithmetic_operator(self) -> bool:
         """+  -  *  /  %"""
         return self.type in self.OPERADORES_ARITMETICOS
@@ -140,9 +125,7 @@ class Token:
     def is_not(self) -> bool:
         return self.matches(TokenType.NOT, "!")
 
-    # ------------------------------------------------------------------
-    # DELIMITADORES Y AGRUPACIÓN
-    # ------------------------------------------------------------------
+
     def is_delimiter(self) -> bool:
         """:  ,  .  ;"""
         return self.type in self.DELIMITADORES
@@ -151,9 +134,7 @@ class Token:
         """(  )  {  }  [  ]"""
         return self.type in self.AGRUPACION
 
-    # ------------------------------------------------------------------
-    # Otros tipos
-    # ------------------------------------------------------------------
+
     def is_color(self) -> bool:
         return self.is_type(TokenType.COLOR)
 
@@ -169,9 +150,7 @@ class Token:
     def is_comment(self) -> bool:
         return self.is_type(TokenType.COMENTARIO)
 
-    # ------------------------------------------------------------------
-    # Estructuras de control (apertura)
-    # ------------------------------------------------------------------
+
     def is_if(self) -> bool:
         return self.matches(TokenType.SI, "si")
 
@@ -187,9 +166,7 @@ class Token:
     def is_repeat(self) -> bool:
         return self.matches(TokenType.REPETIR, "repetir")
 
-    # ------------------------------------------------------------------
-    # PALABRAS CLAVE DE CIERRE (nuevas)
-    # ------------------------------------------------------------------
+
     def is_end_if(self) -> bool:
         return self.matches(TokenType.FIN_SI, "fin_si")
 

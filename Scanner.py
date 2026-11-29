@@ -1,7 +1,3 @@
-# Scanner.py
-# Motor de escaneo: recorre el código fuente y produce la lista de tokens.
-# Autor: Manuel Valentín Canales García
-
 from typing import Any, Dict, List
 
 from TokenTypes import TokenType
@@ -22,7 +18,6 @@ class Scanner:
         self.columna = 1
         self.posicion = 0
 
-        # Palabras clave y sus correspondientes tipos de token
         self.keywords: Dict[str, TokenType] = {
             'si': TokenType.SI,
             'sino': TokenType.SINO,
@@ -41,7 +36,6 @@ class Scanner:
             'o': TokenType.OR,
         }
 
-        # Instrucciones específicas de turtle
         self.turtle_instructions = {
             'avanzar', 'retroceder', 'derecha', 'izquierda', 'posicionar',
             'poner_x', 'poner_y', 'circulo', 'velocidad', 'bajar_lapiz',
@@ -53,25 +47,20 @@ class Scanner:
             'girar', 'grosor', 'rotulo',
         }
 
-        # Colores predefinidos
         self.colors = {
             'rojo', 'azul', 'verde', 'amarillo', 'negro', 'blanco',
             'naranja', 'morado', 'rosa', 'gris', 'marron', 'cyan',
         }
 
-        # Direcciones predefinidas
         self.directions = {'norte', 'sur', 'este', 'oeste'}
 
-    # ------------------------------------------------------------------
-    # Bucle principal
-    # ------------------------------------------------------------------
+
     def scan_tokens(self) -> List[Token]:
         """Escanea todo el código fuente y devuelve una lista de tokens"""
         while not self.is_at_end():
             self.inicio = self.actual
             self.scan_token()
 
-        # Token de fin de archivo (el lexema vacío empieza donde terminó todo)
         self.inicio = self.actual
         self.add_token(TokenType.EOF, "")
         return self.tokens
@@ -80,7 +69,6 @@ class Scanner:
         """Procesa el siguiente símbolo"""
         c = self.advance()
 
-        # Tokens de un solo carácter
         if c == '(':
             self.add_token(TokenType.PAREN_IZQ)
         elif c == ')':
@@ -106,7 +94,6 @@ class Scanner:
         elif c == '&':
             self.add_token(TokenType.AMPERSAND)
 
-        # Operadores de uno o dos caracteres
         elif c == '=':
             self.add_token(TokenType.IGUAL if self.match('=') else TokenType.ASIGNACION)
         elif c == '!':
@@ -116,7 +103,6 @@ class Scanner:
         elif c == '>':
             self.add_token(TokenType.MAYOR_IGUAL if self.match('=') else TokenType.MAYOR)
 
-        # Operadores aritméticos
         elif c == '+':
             self.add_token(TokenType.SUMA)
         elif c == '-':
@@ -128,42 +114,33 @@ class Scanner:
         elif c == '%':
             self.add_token(TokenType.MODULO)
 
-        # Espacios en blanco
         elif c in ' \t\r':
-            pass  # Ignorar espacios en blanco
+            pass
 
-        # Nueva línea
         elif c == '\n':
             self.add_token(TokenType.NUEVA_LINEA)
             self.linea += 1
-            self.columna = 1  # la siguiente línea empieza en la columna 1
+            self.columna = 1  
 
-        # Comentarios de una línea
         elif c == '#':
             self.comment()
 
-        # Cadenas de texto
         elif c == '"':
             self.string()
 
-        # Números
         elif self.is_digit(c):
             self.number()
 
-        # Identificadores y palabras clave
         elif c.isalpha() or c == '_':
             self.identifier()
 
         else:
-            # Carácter no reconocido
             raise LexicalError(
                 f"Carácter no reconocido '{c}' en línea {self.linea}, "
                 f"columna {self.columna_inicio()}"
             )
 
-    # ------------------------------------------------------------------
-    # Reglas para lexemas de longitud variable
-    # ------------------------------------------------------------------
+
     def comment(self):
         """# ... hasta el final de la línea (no consume el salto de línea)"""
         while self.peek() != '\n' and not self.is_at_end():
@@ -180,7 +157,7 @@ class Scanner:
                 f"Cadena sin cerrar en línea {self.linea}, columna {self.columna_inicio()}"
             )
 
-        self.advance()  # comilla de cierre
+        self.advance()  
         valor = self.fuente[self.inicio + 1:self.actual - 1]
         self.add_token(TokenType.CADENA, valor)
 
@@ -221,9 +198,7 @@ class Scanner:
         else:
             self.add_token(TokenType.ID)
 
-    # ------------------------------------------------------------------
-    # Utilidades
-    # ------------------------------------------------------------------
+
     def add_token(self, token_type: TokenType, value: Any = None):
         """Añade un nuevo token a la lista"""
         if value is None:
